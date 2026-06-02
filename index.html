@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enciclopedia de TI</title>
+<!-- Importar fuente Pixelada de Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        /* Paleta de colores NES */
+        --nes-red: #e52521;
+        --nes-white: #ffffff;
+        --nes-black: #000000;
+        --nes-gray: #888888;
+        --nes-bg: #000000; /* Fondo negro clásico de lanzamiento */
+        --nes-text: #ffffff;
+        --nes-border: #000000;
+        --nes-shadow: 4px 4px 0px #000;
+    }
+
+    body {
+        font-family: 'Press Start 2P', cursive; /* Fuente 8-bits */
+        background-color: var(--nes-bg);
+        color: var(--nes-text);
+        margin: 0;
+        padding: 0;
+        line-height: 1.5;
+        font-size: 14px; /* Tamaño base pequeño para legibilidad en pixel art */
+    }
+
+    /* Contenedor principal para centrar el "TV Screen" */
+    .nes-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 20px;
+        border: 4px solid var(--nes-border);
+        background-color: #202020; /* Color de la carcasa de la consola */
+        box-shadow: inset 0 0 20px #000;
+    }
+
+    header {
+        background-color: var(--nes-red);
+        color: var(--nes-white);
+        padding: 2rem 1rem;
+        text-align: center;
+        border: 4px solid var(--nes-border);
+        margin-bottom: 30px;
+        position: relative;
+    }
+
+    /* Efecto de "banderín" o borde superior */
+    header::after {
+        content: '';
+        position: absolute;
+        bottom: -15px;
+        left: 0;
+        width: 100%;
+        height: 8px;
+        background: var(--nes-border);
+    }
+
+    h1 { 
+        margin: 0; 
+        font-size: 1.8rem; 
+        text-transform: uppercase;
+        text-shadow: 2px 2px 0px #000;
+        letter-spacing: 2px;
+    }
+    
+    p.subtitle { 
+        margin-top: 15px; 
+        font-size: 0.7rem;
+        color: #ffcccc;
+        text-shadow: 1px 1px 0px #000;
+    }
+
+    .search-container {
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 0 10px;
+        text-align: center;
+    }
+
+    #searchInput {
+        width: 100%;
+        padding: 15px;
+        font-size: 0.8rem;
+        font-family: 'Press Start 2P', cursive;
+        border: 4px solid var(--nes-border);
+        background-color: var(--nes-white);
+        color: var(--nes-black);
+        box-shadow: 4px 4px 0px var(--nes-gray);
+        outline: none;
+        box-sizing: border-box;
+    }
+
+    #searchInput:focus {
+        background-color: #fff;
+        box-shadow: 4px 4px 0px var(--nes-red);
+    }
+
+    /* Placeholder estilo retro */
+    #searchInput::placeholder {
+        color: #888;
+    }
+
+    main {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 30px;
+        padding: 20px 0;
+    }
+
+    article {
+        background-color: var(--nes-white);
+        color: var(--nes-black);
+        padding: 20px;
+        border: 4px solid var(--nes-border);
+        box-shadow: 4px 4px 0px var(--nes-black);
+        position: relative;
+    }
+
+    article:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0px var(--nes-red);
+        cursor: pointer;
+    }
+
+    h2 {
+        margin-top: 0;
+        font-size: 1rem;
+        color: var(--nes-black);
+        text-transform: uppercase;
+        border-bottom: 4px solid var(--nes-black);
+        padding-bottom: 10px;
+        margin-bottom: 15px;
+        line-height: 1.4;
+    }
+
+    .category {
+        font-size: 0.6rem;
+        text-transform: uppercase;
+        background-color: var(--nes-black);
+        color: var(--nes-white);
+        padding: 5px 8px;
+        display: inline-block;
+        margin-bottom: 15px;
+        border: 2px solid #fff;
+    }
+
+    footer {
+        text-align: center;
+        padding: 30px;
+        margin-top: 50px;
+        background-color: var(--nes-gray);
+        color: var(--nes-black);
+        font-size: 0.6rem;
+        border-top: 4px solid var(--nes-border);
+        text-transform: uppercase;
+    }
+
+    .no-results {
+        text-align: center;
+        grid-column: 1 / -1;
+        padding: 40px;
+        font-size: 0.8rem;
+        color: var(--nes-black);
+        background: var(--nes-white);
+        border: 4px solid var(--nes-border);
+        box-shadow: 4px 4px 0px var(--nes-black);
+    }
+
+    /* Animación de parpadeo estilo "Press Start" */
+    @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0; }
+    }
+
+    .blink {
+        animation: blink 1s step-end infinite;
+    }
+
+    /* Scrollbar retro */
+    ::-webkit-scrollbar {
+        width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+        background: var(--nes-black);
+        border: 2px solid var(--nes-gray);
+    }
+    ::-webkit-scrollbar-thumb {
+        background: var(--nes-red);
+        border: 2px solid var(--nes-white);
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Enciclopedia de TI</h1>
+    <p class="subtitle">Glosario interactivo de Tecnologías de la Información</p>
+    
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Buscar término (ej: Cloud, API, Router)...">
+    </div>
+</header>
+
+<main id="encyclopediaContent">
+    <!-- Los artículos se generarán aquí dinámicamente o se pueden escribir estáticamente -->
+    
+    <article data-category="Redes">
+        <span class="category">Redes</span>
+        <h2>Router</h2>
+        <p>Dispositivo que envía paquetes de datos entre redes de computadoras. Dirige el tráfico de internet hacia su destino correcto.</p>
+    </article>
+
+    <article data-category="Nube">
+        <span class="category">Computación en la Nube</span>
+        <h2>Cloud Computing</h2>
+        <p>Entrega de servicios informáticos (servidores, almacenamiento, bases de datos, redes, software) a través de Internet ("la nube").</p>
+    </article>
+
+    <article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>API (Application Programming Interface)</h2>
+        <p>Conjunto de reglas y especificaciones que permiten que diferentes aplicaciones de software se comuniquen entre sí.</p>
+    </article>
+
+    <article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Firewall</h2>
+        <p>Red de seguridad que monitorea y controla el tráfico de red entrante y saliente según reglas de seguridad predeterminedas.</p>
+    </article>
+
+    <article data-category="Datos">
+        <span class="category">Bases de Datos</span>
+        <h2>SQL</h2>
+        <p>Lenguaje de consulta estructurada. Se utiliza para gestionar y manipular datos en sistemas de gestión de bases de datos relacionales (RDBMS).</p>
+    </article>
+
+    <article data-category="Hardware">
+        <span class="category">Hardware</span>
+        <h2>SSD</h2>
+        <p>Unidad de estado sólido. Un dispositivo de almacenamiento que utiliza memoria flash para almacenar datos de forma persistente.</p>
+    </article>
+       <article data-category="Hardware">
+        <span class="category">Hardware</span>
+        <h2>HDD</h2>
+        <p>El disco duro HDD es el tipo más tradicional y conocido de almacenamiento. Estos discos duros utilizan uno o varios platos magnéticos
+		que giran a la velocidad de 5400 o 7200 RPM
+		y un cabezal de lectura/escritura que se mueve sobre ellos para acceder a los datos. Son el equivalente a un tocadiscos de alta tecnología.</p>
+    </article>
+	 <article data-category="Datos">
+        <span class="category">Bases de Datos</span>
+        <h2>Access</h2>
+        <p>Microsoft Access es un programa de gestión de bases de datos. Forma parte de la suite Microsoft Office. Es una herramienta para organizar y manejar información.</p>
+    </article>
+	 <article data-category="Hardware">
+        <span class="category">Hardware</span>
+        <h2>RAM</h2>
+        <p>La memoria de acceso aleatorio (por sus siglas en inglés Random Access Memory, RAM) es una memoria de almacenaje a corto plazo.</p>
+    </article>
+	<article data-category="Hardware">
+        <span class="category">Hardware</span>
+        <h2>CPU</h2>
+        <p>La Unidad Central de Procesamiento  es un componente 
+		del hardware dentro
+		de un ordenador, teléfonos inteligentes, y otros dispositivos 
+		programables.
+		Su función es interpretar las instrucciones de un programa informático mediante la realización de las operaciones básicas: aritméticas, lógicas, y externas.</p>
+    </article>
+	<article data-category="Hardware">
+        <span class="category">Hardware</span>
+        <h2>GPU</h2>
+        <p>Una unidad de procesamiento gráfico  es un coprocesador dedicado al procesamiento de gráficos u 
+		operaciones de
+		coma flotante, para aligerar la carga de trabajo del procesador/CPU central 
+		en aplicaciones como los videojuegos o aplicaciones 3D interactivas.</p>
+    </article>
+	<article data-category="Hardware">
+        <span class="category">Hardware</span>
+        <h2>Mother Board</h2>
+        <p>La placa madre (también llamada placa base, motherboard o tarjeta madre) es la placa de circuito impreso principal de una computadora,
+		actuando como la columna vertebral que conecta y permite la comunicación entre todos los componentes internos del sistema.</p>
+    </article>
+	
+	 <article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>IDE</h2>
+        <p>Un IDE (Entorno de Desarrollo Integrado, del inglés Integrated Development Environment) es una aplicación de software que agrupa en una única interfaz
+		varias herramientas
+		clave para 
+		programar: editor de código, compilador o intérprete, depurador, integración con sistemas de control de versiones, etc.</p>
+    </article>
+	<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>Frotend</h2>
+        <p>Crea lo que los usuarios ven e interactúan: interfaces web y móviles. Tecnologías clave: HTML, CSS, JavaScript, React, Vue, Angular.</p>
+    </article>
+	<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>backend</h2>
+        <p>Programa la lógica del servidor, bases de datos y APIs. Lenguajes: Python, Java, Node.js, PHP, Go. Muy demandado en fintech y ecommerce.</p>
+    </article>
+		<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>Desarrollo Móvil</h2>
+        <p>Aplicaciones iOS (Swift) y Android (Kotlin/Java) o multiplataforma (Flutter, React Native). Muy demandado por el boom de apps.</p>
+    </article>
+	
+	 <article data-category="Redes">
+        <span class="category">Redes</span>
+        <h2>UDP</h2>
+        <p>Como todos los protocoles de redes, el UDP es un método estandarizado para transferir datos entre dos ordenadores en una red. Comparado con otros protocolos, 
+		el UDP realiza este proceso de forma sencilla: envía paquetes (unidades de transmisión de datos) directamente a un ordenador de destino, 
+		sin establecer primero una conexión, ni indicar el orden de dichos paquetes, ni comprobar si han llegado como estaba previsto.</p>
+    </article>
+	 <article data-category="Redes">
+        <span class="category">Redes</span>
+        <h2>IP</h2>
+        <p>Las direcciones IP son únicas encargadas de la identificación de nuestros dispositivos en internet o en una red local. IP tiene el significado de 
+		" Protocolo de Internet", que conforman un conjunto de reglas
+		que rigen el formato de envío de datos a través de internet o de una red local.</p>
+    </article>
+	<article data-category="Redes">
+        <span class="category">Redes</span>
+        <h2>TCP</h2>
+        <p>Es un protocolo fundamental de la familia de protocolos de Internet, ubicado en la capa de transporte,
+		diseñado para proporcionar una comunicación fiable, ordenada y bidireccional entre dispositivos en una red. </p>
+    </article>
+	<article data-category="Redes">
+        <span class="category">Redes</span>
+        <h2>DHCP</h2>
+        <p>El DHCP es un protocolo de configuración dinámico de host (DHCP) este protocolo cliente /servidor nos proporciona automáticamente un host  de protocolo de internet (IP) 
+		con su dirección IP junto con informacion configurada relacionada con esta IP brindada, como lo es la marcara de subred y la puerta de enlace predeterminada. </p>
+    </article>
+	<article data-category="Redes">
+        <span class="category">Redes</span>
+        <h2>TCP/IP</h2>
+        <p>La definición de TCP/IP es la identificación del grupo de protocolos de red que hacen posible la transferencia de datos en redes, entre equipos informáticos e internet. </p>
+    </article>
+<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>VPN</h2>
+        <p>Una VPN, es decir, una red privada virtual, establece una conexión digital entre el equipo y un servidor remoto propiedad de un proveedor de VPN, 
+		creando un túnel de punto a punto que cifra los datos personales, enmascara la dirección IP y permite pasar por un lado los firewalls y los bloques de sitios 
+		web en Internet.</p>
+    </article>
+	
+	<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>cifrado</h2>
+        <p>El cifrado (o cifrado en español) es el proceso de convertir datos legibles (texto plano) en un formato ilegible (texto cifrado) para protegerlos de accesos 
+		no autorizados.</p>
+    </article>
+	<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Malware</h2>
+        <p>Un malware (abreviatura de malicious software o "software malicioso") es cualquier programa o código creado con la intención de dañar,
+		explorar o explotar sistemas informáticos, redes o dispositivos, sin el consentimiento del usuario.</p>
+    </article>
+		<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Hardening</h2>
+        <p>El proceso de asegurar un sistema informático reduciendo su superficie de ataque. Consiste en aplicar configuraciones seguras,
+		eliminar servicios innecesarios, parchear vulnerabilidades y ajustar permisos para hacer que el sistema sea mucho más resistente a ciberataques.</p>
+    </article>
+		<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Clave</h2>
+        <p>Es un dato secreto (una cadena de bits) utilizado por un algoritmo criptográfico para transformar información.</p>
+    </article>
+		<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Backud</h2>
+        <p>Es el proceso de crear y almacenar una réplica de datos (archivos, bases de datos, configuraciones de sistema) en una ubicación separada y segura, 
+		con el fin de recuperarlos en caso de que los originales se pierdan, se corrompan o sean destruidos por un ataque, fallo de hardware o error humano.</p>
+    </article>
+		<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>OTP</h2>
+        <p>Es un código de acceso temporal que se genera automáticamente y solo es válido para una sola sesión de inicio de sesión o para realizar una transacción específica.
+		Una vez que se usa o expira
+		(generalmente en unos minutos), el código deja de funcionar, lo que lo hace mucho más seguro que una contraseña estática que podría ser robada o adivinada.</p>
+    </article>
+		<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Gestor de contraseñas</h2>
+        <p>Un gestor de contraseñas es una aplicación de software diseñada para almacenar, gestionar y generar contraseñas de forma segura. 
+		En lugar de tener que recordar docenas de contraseñas complejas o reutilizar la misma para todos tus cuentas, el gestor las guarda en una "bóveda" digital cifrada.</p>
+    </article>
+		<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Ransomware</h2>
+        <p>El ransomware es un tipo de software malicioso (malware) que secuestra tus datos cifrándolos para que no puedas acceder a ellos.
+		Los atacantes luego exigen un rescate (generalmente en criptomonedas) a cambio de la clave para descifrarlos y devolverte el acceso.</p>
+    </article>
+		<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>HASH</h2>
+        <p>Un hash (o función hash criptográfica) es un algoritmo matemático que convierte cualquier cantidad de datos
+		(un archivo, una contraseña, un mensaje) en una cadena de caracteres fija y única de longitud determinada.</p>
+    </article>
+	 </article>
+		<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>AES-256</h2>
+        <p>AES-256 (Advanced Encryption Standard con clave de 256 bits) es un algoritmo de cifrado simétrico considerado el estándar de oro para la seguridad de datos.</p>
+    </article>
+	 </article>
+		<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>DDOS</h2>
+        <p>DDoS (Distributed Denial of Service o Ataque Distribuido de Denegación de Servicio) es un ciberataque diseñado para hacer que un servidor,
+		servicio o red sea inaccesible para sus usuarios legítimos.</p>
+    </article>
+	 </article>
+		<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Phishing</h2>
+        <p>Phishing (o suplantación de identidad) es un tipo de ciberataque que utiliza el engaño y la ingeniería social para robar información sensible,
+		como contraseñas, números de tarjetas de crédito o datos bancarios.</p>
+    </article>
+	 </article>
+		<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>MITM</h2>
+        <p>MITM (Man-in-the-Middle o Ataque del Hombre en el Medio)
+		es un tipo de ciberataque donde un intruso se interpone secretamente entre dos partes que creen que están comunicándose directamente entre sí.</p>
+    </article>
+	<article data-category="Redes">
+        <span class="category">Redes</span>
+        <h2>Modern</h2>
+        <p>Dispositivo que envía paquetes de datos entre redes de computadoras. Dirige el tráfico de internet hacia su destino correcto.</p>
+    </article>
+	<article data-category="Redes">
+        <span class="category">Redes</span>
+        <h2>Switch</h2>
+        <p>Un switch (o conmutador de red) es un dispositivo de hardware fundamental en las redes informáticas que conecta varios dispositivos 
+		(como ordenadores, impresoras, servidores) dentro de una misma red local (LAN) y permite que se comuniquen entre sí de manera eficiente.</p>
+    </article>
+	<article data-category="Redes">
+        <span class="category">Redes</span>
+        <h2>LAN</h2>
+        <p>Una red de área local (LAN) es una red limitada a un área pequeña y localizada. Las redes WiFi domésticas y las redes de pequeñas empresas son ejemplos comunes de LAN.</p>
+    </article>
+		<article data-category="Redes">
+        <span class="category">Redes</span>
+        <h2>WAN</h2>
+        <p>Una (WAN) red de área amplia es una red de ordenadores que conecta grupos de ordenadores a grandes distancias. 
+		Muchas de las grandes empresas suelen utilizar WAN para conectar sus redes de oficinas; 
+		cada oficina suele tener su propia red de área local, o LAN, y estas LAN se conectan a través mediante WAN.</p>
+    </article>
+		<article data-category="Redes">
+        <span class="category">Redes</span>
+        <h2>MAN</h2>
+        <p> Una red de área metropolitana (MAN, Metropolitan Area Network) es una red de alta velocidad (banda ancha) que da cobertura en un área geográfica extensa,
+		proporcionando
+		capacidad de integración de múltiples servicios mediante la transmisión de datos, 
+		voz y vídeo, sobre medios de transmisión tales como fibra óptica y par trenzado (MAN BUCLE).</p>
+    </article>
+			<article data-category="Redes">
+        <span class="category">Redes</span>
+        <h2>OSI</h2>
+        <p>El Modelo OSI (de las siglas en inglés: Open Systems Interconnection, o sea, “Interconexión de Sistemas Abiertos”), 
+		es un modelo de referencia para los protocolos de comunicación de las redes informáticas o redes de computadores.</p>
+    </article>
+		<article data-category="Redes">
+        <span class="category">Redes</span>
+        <h2>IOT</h2>
+        <p>IoT (Internet of Things o Internet de las Cosas) se refiere a la red de objetos físicos ("cosas") que tienen sensores, 
+		software y conectividad para intercambiar datos con otros dispositivos y sistemas a través de internet.</p>
+    </article>
+		<article data-category="Redes">
+        <span class="category">Redes</span>
+        <h2>WIFI</h2>
+        <p>Wi-Fi (Wireless Fidelity) es una tecnología que permite a los dispositivos (como ordenadores, teléfonos, tabletas y electrodomésticos) 
+		conectarse a una red de área local (LAN) o a Internet sin cables, utilizando ondas de radio.</p>
+    </article>
+	<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>CRUD</h2>
+        <p>CRUD es un acrónimo que describe las cuatro operaciones fundamentales que se realizan sobre los datos en una aplicación o base de datos. 
+		Es el ciclo de vida básico de cualquier información digital.</p>
+    </article>
+	<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>FREE SOFTWARE</h2>
+        <p>Free Software (Software Libre) es un término que se refiere a la libertad de los usuarios para usar, estudiar, modificar y distribuir el software, 
+		no necesariamente a que sea gratuito (aunque a menudo lo sea).</p>
+    </article>
+	<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>Estructura de datos</h2>
+        <p>Una estructura de datos es una forma específica de organizar, almacenar y gestionar datos en la memoria de una computadora para que puedan ser 
+		utilizados de manera eficiente.</p>
+    </article>
+	  <article data-category="Nube">
+        <span class="category">Computación en la Nube</span>
+        <h2>Servidor</h2>
+        <p>Un servidor es un sistema informático (hardware) o un programa (software) diseñado para proporcionar recursos, datos, servicios o aplicaciones a otros ordenadores, 
+		conocidos como clientes, a través de una red (como Internet o una red local).</p>
+    </article>
+	  <article data-category="Nube">
+        <span class="category">Computación en la Nube</span>
+        <h2>Hosting</h2>
+        <p>Hosting (o alojamiento web) es el servicio que permite almacenar los archivos de un sitio web (código, imágenes, bases de datos) en un servidor conectado a Internet 24/7,
+		para que cualquiera pueda acceder a ellos escribiendo la dirección web (URL) en su navegador.</p>
+    </article>
+	  <article data-category="Nube">
+        <span class="category">Computación en la Nube</span>
+        <h2>VPS</h2>
+        <p>Es un servidor físico dividido en varias partes virtuales. Tienes tu propia "porción" garantizada de recursos que nadie más puede usar.</p>
+    </article>
+	  <article data-category="Nube">
+        <span class="category">Computación en la Nube</span>
+        <h2>PROXY</h2>
+        <p>Un PROXY (o servidor intermediario) es un servidor que actúa como un puente entre tu dispositivo (ordenador, móvil) e Internet. 
+		Cuando te conectas a una web a través de un proxy, tu solicitud no va directamente al destino, sino que primero pasa por el servidor proxy, el cual la reenvía por ti.</p>
+    </article>
+	<article data-category="Nube">
+        <span class="category">Computación en la Nube</span>
+        <h2>RSS</h2>
+        <p>RSS (siglas de Really Simple Syndication o Distribución Realmente Simple) es un formato de archivo basado en XML que permite a los sitios web publicar actualizaciones de 
+		contenido de forma estandarizada para que los usuarios puedan suscribirse y leerlas en un solo lugar, sin tener que visitar cada sitio individualmente.</p>
+    </article>
+	<article data-category="Nube">
+        <span class="category">Computación en la Nube</span>
+        <h2>Mensajería</h2>
+        <p>Mensajería (o mensajería instantánea) es el servicio que permite el intercambio de mensajes de texto, archivos, imágenes,
+		voz y video entre usuarios en tiempo real o casi real, 
+		a través de dispositivos conectados a una red (generalmente Internet).</p>
+    </article>
+	 <article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>Fullstack</h2>
+        <p>Combina frontend + backend. Perfil más buscado en startups y equipos pequeños. Requiere mayor amplitud de conocimientos.</p>
+    </article>
+		 <article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>Framework</h2>
+        <p>Conjunto de reglas y especificaciones que permiten que diferentes aplicaciones de software se comuniquen entre sí.</p>
+    </article>
+	 <article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>Devops</h2>
+        <p>Automatiza el ciclo de vida: CI/CD, Docker, Kubernetes, AWS, Azure, GCP. Rol crítico en empresas de escala.</p>
+    </article>
+	<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>IA/Machine lerning</h2>
+        <p>Construye modelos predictivos y automatización inteligente. Lenguaje dominante: Python. La especialidad con mayor crecimiento salarial.</p>
+    </article>
+	<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>GIT</h2>
+        <p>Control de versiones. Fundamental en cualquier equipo. Sin Git, no hay empleo profesional en desarrollo.</p>
+    </article>
+	<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>Docker</h2>
+        <p>Empaqueta aplicaciones para correr igual en cualquier entorno. Estándar de la industria desde 2018.</p>
+    </article>
+		<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>GitHub Copilot / IA</h2>
+        <p>Los desarrolladores que usan IA son 2-3x más productivos. Herramienta prácticamente obligatoria en equipos modernos.</p>
+    </article>
+			<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>AWS / Azure / GCP</h2>
+        <p>Más del 85% de las empresas usan nube. Conocer al menos una plataforma cloud es requisito habitual en ofertas laborales.</p>
+    </article>
+<article data-category="Hardware">
+        <span class="category">Hardware</span>
+        <h2>Fuente de poder</h2>
+        <p>Una Fuente de Poder (también llamada Fuente de Alimentación o por sus siglas en inglés PSU - Power Supply Unit) es el componente interno de una computadora 
+		(u otro dispositivo electrónico) encargado de convertir la energía eléctrica que llega de la pared y distribuirla en los voltajes correctos para que todos los
+		componentes de la PC funcionen.</p>
+    </article>
+<article data-category="Hardware">
+        <span class="category">Hardware</span>
+        <h2>Tarjeta de red</h2>
+        <p>Una Tarjeta de Red (también conocida como NIC por sus siglas en inglés Network Interface Card) es el hardware que permite a un dispositivo (
+		como un ordenador, laptop, consola o servidor) conectarse a una red y comunicarse con otros dispositivos.</p>
+    </article>
+<article data-category="Redes">
+        <span class="category">Redes</span>
+        <h2>MAC</h2>
+        <p>La dirección MAC (Media Access Control) es un identificador único y permanente que tiene cada dispositivo de hardware capaz de conectarse a una red 
+		(como tu tarjeta de red, WiFi o Bluetooth).</p>
+    </article>
+<article data-category="Hardware">
+        <span class="category">Hardware</span>
+        <h2>Teclado</h2>
+        <p>Un teclado es un dispositivo de entrada que permite a los usuarios introducir datos y comandos en una computadora, 
+		teléfono inteligente u otro dispositivo electrónico mediante la pulsación de teclas organizadas en un diseño específico.</p>
+    </article>
+<article data-category="Hardware">
+        <span class="category">Hardware</span>
+        <h2>Mouse</h2>
+        <p>Un mouse (o ratón) es un dispositivo de entrada portátil que permite controlar y mover un cursor en la pantalla de una computadora. 
+		Funciona como una extensión de tu mano, traduciendo sus movimientos físicos en desplazamientos digitales para interactuar con el sistema operativo y los programas.</p>
+    </article>
+<article data-category="Hardware">
+        <span class="category">Hardware</span>
+        <h2>ARM</h2>
+        <p>ARM (siglas de Advanced RISC Machine, anteriormente Acorn RISC Machine) es una arquitectura de procesador y una empresa británica que diseña estos chips.
+		A diferencia de Intel o AMD, 
+		que fabrican sus propios procesadores, ARM licencia sus diseños a otras compañías (como Apple, Qualcomm, Samsung y NVIDIA) para que las fabriquen.</p>
+    </article>
+<article data-category="Hardware">
+        <span class="category">Hardware</span>
+        <h2>X86-64</h2>
+        <p>x86-64 (también conocido como AMD64) es la arquitectura de procesador de 64 bits más dominante en el mundo de las computadoras personales,
+		servidores y estaciones de trabajo. Es la evolución natural de la arquitectura original x86 de 32 bits, que fue introducida por Intel en los años 70 y 80.</p>
+    </article>
+<article data-category="Hardware">
+        <span class="category">Hardware</span>
+        <h2>CMOS</h2>
+        <p>El CMOS es un pequeño chip de memoria en la placa base de tu computadora que almacena la configuración básica del sistema 
+		(como la fecha, la hora y el orden de arranque) y se mantiene activo gracias a una pequeña pila de botón, permitiendo que estos ajustes no se pierdan aunque desconectes
+		la energía. .</p>
+    </article>
+<article data-category="Hardware">
+        <span class="category">Hardware</span>
+        <h2>Pantalla</h2>
+        <p>Una pantalla (o monitor) es el dispositivo de salida visual que permite a los usuarios ver la información procesada por una computadora,
+		como texto, imágenes, videos y la interfaz gráfica del sistema. </p>
+    </article>
+<article data-category="Hardware">
+        <span class="category">Hardware</span>
+        <h2>USB/USB-C</h2>
+        <p>El USB (Universal Serial Bus) es el estándar de conexión más común para conectar dispositivos a una computadora,
+		mientras que USB-C es la forma física del conector más moderno y versátil de esa tecnología.</p>
+    </article>
+<article data-category="Hardware">
+        <span class="category">Hardware</span>
+        <h2>Batería de reloj</h2>
+        <p>La batería de reloj (técnicamente conocida como pila CMOS o pila de la BIOS) es una pequeña batería de botón,
+		generalmente del tipo CR2032, que se encuentra en la placa base (motherboard) de la computadora.</p>
+    </article>
+<article data-category="Hardware">
+        <span class="category">Hardware</span>
+        <h2>APU</h2>
+        <p>Una APU (siglas de Accelerated Processing Unit o Unidad de Procesamiento Acelerado) es un tipo de procesador que combina la CPU (Unidad Central de Procesamiento)
+		y la GPU (Unidad de Procesamiento Gráfico) en un solo chip físico.</p>
+    </article>
+	<article data-category="Hardware">
+        <span class="category">Hardware</span>
+        <h2>NPU</h2>
+        <p>Una NPU (siglas de Neural Processing Unit o Unidad de Procesamiento Neuronal) es un tipo de procesador especializado diseñado específicamente para ejecutar tareas 
+		de Inteligencia Artificial (IA) y aprendizaje automático (machine learning) de manera eficiente.</p>
+    </article>
+		<article data-category="Hardware">
+        <span class="category">Hardware</span>
+        <h2>VRAM</h2>
+        <p>La VRAM (siglas de Video Random Access Memory o Memoria de Acceso Aleatorio de Video) es un tipo de memoria RAM especializada que se utiliza exclusivamente para
+		almacenar datos gráficos que la GPU (Unidad de Procesamiento Gráfico) necesita para renderizar imágenes en tu pantalla.</p>
+    </article>
+		<article data-category="Hardware">
+        <span class="category">Hardware</span>
+        <h2>NVME</h2>
+        <p>Dentro de los SSD, el disco duro NVMe representa la tecnología más avanzada. Mientras que los SSD tradicionales 
+		suelen usar la misma interfaz de conexión que los HDD (SATA), los NVMe utilizan una interfaz de alta velocidad llamada PCI Express (PCIe),
+		la misma que usan las tarjetas gráficas. Esto les permite alcanzar velocidades de lectura y escritura muy superiores.</p>
+    </article>
+		<article data-category="Hardware">
+        <span class="category">Hardware</span>
+        <h2>NAS</h2>
+        <p>Un disco duro de red, también conocido como NAS (Network Attached Storage), es un dispositivo de almacenamiento que no se conecta a un solo ordenador,
+		sino a toda la red local a través de un cable Ethernet. Esto permite que múltiples usuarios y dispositivos (ordenadores, móviles, smart TVs) puedan acceder a
+		los archivos almacenados de forma centralizada.</p>
+    </article>
+<article data-category="Hardware">
+        <span class="category">Hardware</span>
+        <h2>SATA</h2>
+        <p>SATA (siglas de Serial Advanced Technology Attachment) es el estándar de conexión más utilizado para conectar dispositivos de almacenamiento masivo,
+		como discos duros mecánicos (HDD) y unidades de estado sólido (SSD), a la placa base de una computadora.</p>
+    </article>
+	<article data-category="Hardware">
+        <span class="category">Hardware</span>
+        <h2>Discos duros internos</h2>
+        <p>Los discos duros internos son los que se instalan dentro del ordenador,
+		ya sea un sobremesa o un portátil. Son esenciales para el funcionamiento del equipo, ya que alojan el sistema operativo y todos los programas. /p>
+    </article>
+		<article data-category="Hardware">
+        <span class="category">Hardware</span>
+        <h2>Discos duros externos</h2>
+        <p>Los discos duros externos son dispositivos portátiles que se conectan al ordenador a través de un puerto USB.</p>
+    </article>
+			<article data-category="Hardware">
+        <span class="category">Hardware</span>
+        <h2>Módulo de memoria</h2>
+        <p>Un módulo de memoria es el componente físico (la "barra" o "stick" que ves en la computadora) que contiene los chips de memoria RAM (Random Access Memory).</p>
+    </article>
+			<article data-category="Hardware">
+        <span class="category">Hardware</span>
+        <h2>La ranura de memoria</h2>
+        <p>La ranura de memoria RAM (también llamada slot DIMM o Dual In-line Memory Module) es el puerto físico ubicado en la placa base (motherboard) 
+		donde se conectan y fijan los módulos de memoria RAM.</p>
+    </article>
+	<article data-category="Redes">
+        <span class="category">Redes</span>
+        <h2>IP Estática</h2>
+        <p>Por el contrario, las direcciones IP estáticas son siempre las mismas. Una vez que la red asigna una dirección IP, esta permanece igual. La mayoría de las personas y
+		empresas no necesitan una dirección IP estática, pero para las empresas que planean alojar su propio servidor, es fundamental tener una.</p>
+    </article>
+	<article data-category="Redes">
+        <span class="category">Redes</span>
+        <h2>DNS</h2>
+        <p>DNS es el acrónimo para Domain Name System o el Sistema del Nombre de Dominio, este ayuda a dirigir el tráfico en el internet al conectar nombres 
+		de dominios con los servidores actuales de la web.</p>
+    </article>
+<article data-category="Redes">
+        <span class="category">Redes</span>
+        <h2>CGNAT</h2>
+        <p>CGNAT (siglas de Carrier-Grade Network Address Translation) es un sistema utilizado por los proveedores de internet (ISP) para compartir una única dirección 
+		IP pública entre múltiples usuarios.</p>
+    </article>
+<article data-category="Redes">
+        <span class="category">Redes</span>
+        <h2>NAT</h2>
+        <p>NAT (siglas de Network Address Translation o Traducción de Direcciones de Red) es una tecnología fundamental en redes que permite que múltiples dispositivos
+		en una red local 
+		(como tu casa u oficina) 
+		compartan una única dirección IP pública para conectarse a Internet.</p>
+    </article>
+	<article data-category="Redes">
+        <span class="category">Redes</span>
+        <h2>ISP</h2>
+        <p>Un ISP (siglas de Internet Service Provider o Proveedor de Servicios de Internet) es la empresa que te proporciona el acceso a Internet. Son el
+		"puente" entre tu red local 
+		(tu casa u oficina) y la red global de Internet.</p>
+    </article>
+		<article data-category="Redes">
+        <span class="category">Redes</span>
+        <h2>HTTP/HTTPS</h2>
+        <p>HTTP y HTTPS son los protocolos (reglas de comunicación) fundamentales que permiten que tu navegador web se comunique con los servidores para cargar páginas web. </p>
+    </article>
+			<article data-category="Redes">
+        <span class="category">Redes</span>
+        <h2>FTP</h2>
+        <p>FTP (siglas de File Transfer Protocol o Protocolo de Transferencia de Archivos) es un estándar de red utilizado para transferir archivos entre un cliente (tu computadora) 
+		y un servidor (un sitio web o un almacenamiento remoto).</p>
+    </article>
+			<article data-category="Redes">
+        <span class="category">Redes</span>
+        <h2>SMTP</h2>
+        <p>SMTP (siglas de Simple Mail Transfer Protocol o Protocolo Simple de Transferencia de Correo) es el estándar global utilizado para enviar correos electrónicos 
+		a través de Internet.</p>
+    </article>
+		<article data-category="Redes">
+        <span class="category">Redes</span>
+        <h2>SSH</h2>
+        <p>SSH (siglas de Secure Shell o Cáscara Segura) es un protocolo de red que permite a los usuarios controlar y modificar servidores y equipos de forma remota 
+		de manera segura y encriptada.</p>
+    </article>
+			<article data-category="Redes">
+        <span class="category">Redes</span>
+        <h2>IMAP/POP3</h2>
+        <p>Para recibir y gestionar correos (del servidor a tu dispositivo).</p>
+    </article>
+				<article data-category="Redes">
+        <span class="category">Redes</span>
+        <h2>ICMP</h2>
+        <p>ICMP (siglas de Internet Control Message Protocol o Protocolo de Mensajes de Control de Internet) es un protocolo de soporte utilizado por dispositivos de red
+		(como routers y computadoras) para enviar mensajes de error y control.</p>
+    </article>
+				<article data-category="Redes">
+        <span class="category">Redes</span>
+        <h2>ETHERNET</h2>
+        <p>Ethernet es el estándar de tecnología más utilizado en el mundo para crear redes de área local (LAN) mediante cables. Define las reglas físicas y lógicas para transmitir datos entre dispositivos
+		(como computadoras, impresoras, routers y conmutadores) a través de cables de cobre (par trenzado) o fibra óptica..</p>
+    </article>
+	<article data-category="Redes">
+        <span class="category">Redes</span>
+        <h2>IP dinamica</h2>
+        <p>Las direcciones IP dinámicas cambian de forma automática y con regularidad. Los ISP compran un gran grupo de direcciones IP y las asignan automáticamente
+		a sus clientes. De forma periódica, reasignan y devuelven las direcciones 
+		IP más antiguas al grupo para que las utilicen otros clientes. La explicación detrás de esta estrategia es generar ahorros para el ISP.</p>
+    </article>	<article data-category="Redes">
+        <span class="category">Redes</span>
+        <h2>Subred</h2>
+        <p>Una subred (o subnet, abreviatura de subnetwork) es una red más pequeña y lógica creada al dividir una red de computadoras más grande. </p>
+    </article>
+		<article data-category="Redes">
+        <span class="category">Redes</span>
+        <h2>Broadcast</h2>
+        <p>En redes de computadoras, un Broadcast es un método de transmisión de datos donde un solo dispositivo envía un paquete de información a todos los dispositivos 
+		conectados en la misma red o subred simultáneamente.</p>
+    </article>
+		<article data-category="Redes">
+        <span class="category">Redes</span>
+        <h2>IPv4</h2>
+        <p>IPv4 (siglas de Internet Protocol version 4) es la cuarta versión del Protocolo de Internet y sigue siendo el estándar más utilizado en el mundo para identificar 
+		dispositivos en una red.</p>
+    </article>
+		<article data-category="Redes">
+        <span class="category">Redes</span>
+        <h2>IPv6</h2>
+        <p>IPv6 (siglas de Internet Protocol version 6) es la versión más reciente del Protocolo de Internet, diseñada para reemplazar a IPv4 y 
+		resolver su principal limitación: el agotamiento de direcciones disponibles.</p>
+    </article>
+	<article data-category="Hardware">
+        <span class="category">Hardware</span>
+        <h2>ROM</h2>
+        <p>La ROM (siglas de Read-Only Memory o Memoria de Solo Lectura) es un tipo de memoria no volátil utilizada en computadoras y dispositivos 
+		electrónicos para almacenar datos fundamentales que no se borran cuando se apaga el equipo.</p>
+    </article>
+		<article data-category="Hardware">
+        <span class="category">Hardware</span>
+        <h2>socket</h2>
+        <p>En el contexto de la computación y hardware, un socket (o zócalo) es la ranura física en la placa base (motherboard) donde se inserta y conecta el procesador (CPU).</p>
+    </article>
+			<article data-category="Hardware">
+        <span class="category">Hardware</span>
+        <h2>PCI/PCIe</h2>
+        <p>Es el estándar de ranura (slot) de expansión más utilizado en las computadoras modernas para conectar componentes de alto rendimiento a la placa base.</p>
+    </article>
+			<article data-category="Hardware">
+        <span class="category">Hardware</span>
+        <h2>HDMI</h2>
+        <p>HDMI (siglas de High-Definition Multimedia Interface o Interfaz Multimedia de Alta Definición) es el estándar de conexión digital más utilizado en el mundo para 
+		transmitir audio y video de alta calidad en un solo cable.</p>
+    </article>
+		<article data-category="Hardware">
+        <span class="category">Hardware</span>
+        <h2>Bus de datos</h2>
+        <p>El bus de datos es un sistema de comunicación interno en una computadora que actúa como una "autopista" física a través de la cual se transfieren los 
+		datos entre los componentes principales:
+		el procesador (CPU), la memoria RAM y los dispositivos de entrada/salida.</p>
+    </article>
+		<article data-category="Hardware">
+        <span class="category">Hardware</span>
+        <h2>Periférico de entrada</h2>
+        <p>Un periférico de entrada es cualquier dispositivo de hardware que se conecta a una computadora para enviar datos, instrucciones o comandos hacia el sistema,
+		permitiendo al usuario interactuar con él.</p>
+    </article>
+	<article data-category="Hardware">
+        <span class="category">Hardware</span>
+        <h2>Periférico de salida</h2>
+        <p>Un periférico de salida es cualquier dispositivo de hardware que recibe datos procesados de la computadora y los transforma en un formato que el ser humano pueda percibir, 
+		ya sea visual, auditivo o físico.</p>
+    </article>
+		<article data-category="Hardware">
+        <span class="category">Hardware</span>
+        <h2>CHIPSET</h2>
+        <p>Un chipset es un conjunto de circuitos integrados (chips) en la placa base (motherboard) que actúa como el "director de tráfico" o 
+		el sistema nervioso central de la computadora. Su función principal es gestionar el flujo de datos entre el procesador 
+		(CPU), la memoria (RAM), la tarjeta gráfica (GPU) y los dispositivos de almacenamiento (SSD/HDD) y periféricos (USB, red, audio).</p>
+    </article>
+	 <article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>Algoritmo</h2>
+        <p>Un algoritmo es una serie de instrucciones paso a paso, ordenadas y lógicas diseñadas para resolver un problema específico o realizar una tarea concreta.</p>
+    </article>
+		 <article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>Programa</h2>
+        <p>Un programa es un conjunto de instrucciones escritas en un lenguaje de programación que una computadora ejecuta para realizar una tarea específica.</p>
+    </article>
+		 <article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>Hola mundo</h2>
+        <p>"Hola Mundo" (o Hello World en inglés) es el programa más simple y clásico que se utiliza para aprender cualquier lenguaje de programación. Consiste en un
+		código brevísimo cuya única función es mostrar el texto "Hola, mundo" (o una variación) en la pantalla o consola.</p>
+    </article>
+	 <article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>LLM</h2>
+        <p>Un LLM (siglas de Large Language Model o Modelo de Lenguaje Grande) es un tipo de inteligencia artificial entrenada con cantidades masivas de
+		datos de texto para entender,
+		generar y predecir lenguaje humano de manera natural..</p>
+    </article>
+	  <article data-category="Datos">
+        <span class="category">Bases de Datos</span>
+        <h2>Dato</h2>
+        <p>Un dato es una unidad básica de información cruda, sin procesar y sin contexto que representa un hecho, una observación o un valor.</p>
+    </article>
+	   <article data-category="Datos">
+        <span class="category">Bases de Datos</span>
+        <h2>Gestor de Base de Datos</h2>
+        <p>Un Gestor de Base de Datos (conocido internacionalmente como DBMS, del inglés Database Management System) es un software especializado diseñado para crear, 
+		administrar, modificar y recuperar datos de manera eficiente y segura en una base de datos.</p>
+    </article>
+	<article data-category="Datos">
+        <span class="category">Bases de Datos</span>
+        <h2>Base de datos</h2>
+        <p>Una base de datos es una colección organizada y estructurada de datos almacenados electrónicamente en un sistema informático. Es el "almacén" digital 
+		donde se guarda información de manera sistemática para que pueda ser accedida, gestionada y actualizada fácilmente.</p>
+    </article>
+	  <article data-category="Datos">
+        <span class="category">Bases de Datos</span>
+        <h2>NoSQL</h2>
+        <p>Diseñados para datos no estructurados o masivos (big data), como documentos, grafos o clave-valor.</p>
+    </article>
+	   <article data-category="Nube">
+        <span class="category">Computación en la Nube</span>
+        <h2>IaaS</h2>
+        <p>IaaS significa Infraestructura como Servicio (Infrastructure as a Service). Es un modelo de computación en la nube donde un proveedor de servicios 
+		aloja los recursos de
+		infraestructura de hardware (como servidores, almacenamiento y redes) y los pone a disposición de los usuarios a través de Internet.</p>
+    </article>
+	   </article>
+	   <article data-category="Nube">
+        <span class="category">Computación en la Nube</span>
+        <h2>PaaS</h2>
+        <p>PaaS significa Plataforma como Servicio (Platform as a Service). Es un modelo de computación en la nube que proporciona un entorno completo para desarrollar, probar,
+		implementar y gestionar aplicaciones de software, sin que tengas que preocuparte por la infraestructura subyacente.</p>
+    </article>
+	 </article>
+	   <article data-category="Nube">
+        <span class="category">Computación en la Nube</span>
+        <h2>SaaS</h2>
+        <p>SaaS significa Software como Servicio (Software as a Service). Es un modelo de distribución de software en el que las aplicaciones son alojadas por 
+		un proveedor en la nube y
+		puestas a disposición de los usuarios a través de Internet, generalmente mediante un navegador web.</p>
+    </article>
+	 <article data-category="Nube">
+        <span class="category">Computación en la Nube</span>
+        <h2>Nube publica</h2>
+        <p>Una nube pública es un modelo de computación en la nube donde los recursos informáticos (como servidores, almacenamiento, redes y aplicaciones)
+		son propiedad de un proveedor de
+		servicios externo y se comparten entre múltiples organizaciones o "inquilinos" a través de Internet.</p>
+    </article>
+	 <article data-category="Nube">
+        <span class="category">Computación en la Nube</span>
+        <h2>Nube privada</h2>
+        <p>Una nube privada es un entorno de computación en la nube dedicado exclusivamente a una sola organización. A diferencia de la nube pública, donde 
+		los recursos se comparten entre múltiples clientes, en la nube privada toda la infraestructura (servidores, almacenamiento, redes) es utilizada únicamente por tu empresa.</p>
+    </article>
+	 <article data-category="Nube">
+        <span class="category">Computación en la Nube</span>
+        <h2>Nube hibrida</h2>
+        <p>Una nube híbrida es un entorno de computación en la nube que combina y orquesta una nube pública y una nube privada, permitiendo que los datos y las aplicaciones se compartan 
+		entre ellas de forma segura.</p>
+    </article>
+		 <article data-category="Nube">
+        <span class="category">Computación en la Nube</span>
+        <h2>Linux</h2>
+        <p>Linux es un sistema operativo de código abierto (open source) basado en Unix. Es conocido por ser la columna vertebral de la infraestructura tecnológica moderna,
+		desde servidores y superordenadores hasta teléfonos móviles (Android) y dispositivos embebidos.</p>
+    </article>
+	 <article data-category="Nube">
+        <span class="category">Computación en la Nube</span>
+        <h2>BSD</h2>
+        <p>BSD (abreviatura de Berkeley Software Distribution) es una familia de sistemas operativos de tipo Unix, derivados del sistema original AT&T Unix 
+		desarrollado en la Universidad de California, 
+		Berkeley, en los años 70 y 80. Al igual que Linux, es de código abierto, gratuito y altamente estable, pero tiene una historia y una filosofía de desarrollo distintas.</p>
+    </article>
+	 <article data-category="Nube">
+        <span class="category">Computación en la Nube</span>
+        <h2>Windows server</h2>
+        <p>Windows Server es la familia de sistemas operativos de servidor desarrollada por Microsoft, diseñada específicamente para gestionar recursos, 
+		redes, aplicaciones y servicios en entornos empresariales.</p>
+    </article>
+<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>Seudocódigo</h2>
+        <p>El seudocódigo es una forma de describir un algoritmo o la lógica de un programa utilizando un lenguaje que mezcla la estructura de 
+		la programación con la facilidad de lectura del lenguaje natural (como el español o el inglés).</p>
+    </article>
+	<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>Código</h2>
+        <p>Código (o código fuente) es el conjunto de instrucciones escritas en un lenguaje de programación que una computadora puede interpretar y ejecutar
+		para realizar tareas específicas.
+		Es la "receta" o el plano lógico que le dice al hardware qué hacer, cómo procesar datos y cómo interactuar con el usuario.</p>
+    </article>
+	<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>Pila</h2>
+        <p>En programación, una Pila (conocida en inglés como Stack) es una estructura de datos lineal que sigue el principio LIFO
+		(Last In, First Out o Último en Entrar, Primero en Salir).</p>
+    </article>
+		<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>Cola</h2>
+        <p>En programación, una Cola (conocida en inglés como Queue) es una estructura de datos lineal que sigue el principio FIFO
+		(First In, First Out o Primero en Entrar, Primero en Salir).</p>
+    </article>
+			<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>Arbol</h2>
+        <p>En programación, un Árbol es una estructura de datos no lineal que almacena datos de forma jerárquica, imitando la estructura de un árbol real (con raíces, ramas y hojas).</p>
+    </article>
+			<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>Función</h2>
+        <p>Una función en programación es un bloque de código autocontenido y reutilizable diseñado para realizar una tarea específica.</p>
+    </article>
+			<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>Método</h2>
+        <p>Un método pertenece a una estructura de datos específica (un objeto o una clase) y está diseñado para operar sobre los datos de ese objeto.</p>
+    </article>
+		<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>Driver</h2>
+        <p>Un driver (o controlador de dispositivo) es un programa de software especializado que actúa como un traductor entre el sistema operativo 
+		(y los programas que usas) y el hardware físico de tu computadora.</p>
+    </article>
+		<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>Editor de código</h2>
+        <p>Un editor de código es una aplicación de software diseñada específicamente para escribir, modificar y gestionar código fuente de programación.</p>
+    </article>
+		<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>Script</h2>
+        <p>Un script (o guion) es un archivo de texto que contiene una serie de instrucciones escritas en un lenguaje de programación,
+		diseñadas para ser ejecutadas automáticamente por un programa,
+		un sistema operativo o un navegador web, sin necesidad de ser compiladas (convertidas a código máquina) previamente.</p>
+    </article>
+		<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>Bug</h2>
+        <p>Un bug (en español, error o fallo) es un defecto, fallo o error en el software que provoca que un programa se comporte de manera inesperada, incorrecta o inestable.</p>
+    </article>
+	<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>Debugging</h2>
+        <p>El debugging (o depuración) es el proceso sistemático de identificar, analizar y corregir errores (bugs) en el código de un programa. Es una de las habilidades más
+		críticas para cualquier desarrollador, ya que se estima que los programadores pasan hasta el 50% de su tiempo buscando y
+		arreglando problemas en lugar de escribir código nuevo.</p>
+    </article>
+	<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>Compilar</h2>
+        <p>Compilar es el proceso de traducir el código fuente (escrito por humanos en lenguajes como C++, Java, C# o Rust)
+		a código máquina (binario de ceros y unos) que el procesador de la computadora puede entender y ejecutar directamente.</p>
+    </article>
+	<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>Lennguaje</h2>
+        <p>Un lenguaje de programación es un sistema formal de notación y reglas diseñado para que los humanos puedan comunicar instrucciones a una computadora.</p>
+    </article>
+	<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>SHELL/CMD</h2>
+        <p>Shell (en español, intérprete de comandos) y CMD (Command Prompt) son las interfaces que te permiten interactuar con el sistema operativo de tu 
+		computadora escribiendo texto en lugar de usar un ratón y ventanas gráficas.</p>
+    </article>
+	<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>Programar</h2>
+        <p>Programar (o programación) es el proceso de crear un conjunto de instrucciones lógicas y ordenadas que le dicen a una computadora qué hacer,
+		cómo procesar datos y cómo interactuar con el usuario o el hardware.</p>
+    </article>
+	<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>Programador</h2>
+        <p>Un programador (también conocido como desarrollador de software, codificador o ingeniero de software, dependiendo de su rol y 
+		experiencia) es un profesional que diseña,
+		escribe, prueba, depura y mantiene el código fuente que permite que las computadoras y dispositivos electrónicos funcionen.</p>
+    </article>
+			<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Virus</h2>
+        <p>Un virus informático es un tipo de software malicioso (malware) diseñado para reproducirse y propagarse de un dispositivo a otro sin el consentimiento del usuario, 
+		alterando el funcionamiento normal de la computadora, robando datos o dañando archivos.</p>
+    </article>
+				<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Gusano</h2>
+        <p>No necesita un archivo anfitrión ni intervención humana. Se propaga automáticamente por la red aprovechando vulnerabilidades. Es más rápido y destructivo que un virus tradicional.</p>
+    </article>
+			<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Spyware</h2>
+        <p>Se instala para espiar tu actividad y robar datos sin que te des cuenta.</p>
+    </article>
+	<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Trojan</h2>
+        <p>Se disfraza de software legítimo (ej. un juego gratis) pero contiene código malicioso. </p>
+    </article>
+	<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Black hat</h2>
+        <p>Un Black Hat (o "Gorro Negro") es un término en ciberseguridad utilizado para describir a un hacker malicioso que viola las leyes y 
+		las normas éticas para explotar vulnerabilidades en sistemas informáticos con fines delictivos.</p>
+    </article>
+	<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>White Hat</h2>
+        <p>Un White Hat (o "Gorro Blanco") es un hacker ético que utiliza sus conocimientos técnicos para proteger sistemas, redes y datos,
+		trabajando siempre dentro del marco legal y con el permiso explícito de los propietarios de la información.</p>
+    </article>
+		<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Grey Hat</h2>
+        <p>Un Grey Hat (o "Gorro Gris") es un hacker que se encuentra en una zona intermedia entre los hackers éticos (White Hats) y los hackers maliciosos (Black Hats).</p>
+    </article>
+		<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Anti-virus</h2>
+        <p>Un antivirus es un programa de software diseñado para prevenir, detectar, aislar y eliminar software malicioso (malware) de una computadora, 
+		servidor o dispositivo móvil.</p>
+    </article>
+			<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Osint</h2>
+        <p>Es la recolección y análisis de información obtenida de fuentes públicas y accesibles legalmente para producir inteligencia útil.</p>
+    </article>
+			<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Pentesting</h2>
+        <p>Pentesting (o “penetration testing”) es una evaluación de seguridad controlada en la que expertos intentan descubrir y explotar vulnerabilidades en sistemas, 
+		redes, aplicaciones o dispositivos para medir su nivel de protección y recomendar correcciones.</p>
+    </article>
+		<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Red team</h2>
+        <p>Red team (equipo rojo) es un equipo de seguridad que emula atacantes reales para evaluar la resiliencia organizacional mediante ejercicios integrales y orientados a objetivos.</p>
+    </article>
+		<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Blue team</h2>
+        <p>Blue team (equipo azul) es el equipo responsable de defender una organización frente a ataques y mantener la seguridad operativa de sus sistemas, redes y usuarios.</p>
+    </article>
+		<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Forense Digital</h2>
+        <p>Forense digital es la disciplina que identifica, preserva, analiza e interpreta evidencias electrónicas de dispositivos y sistemas para reconstruir
+		hechos y soportar investigaciones (legales o internas).</p>
+    </article>
+	<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Sniffing</h2>
+        <p>Sniffing (también llamado packet sniffing o network sniffing) es la captura y análisis pasivo o activo de tráfico de red para inspeccionar 
+		paquetes que circulan entre dispositivos.</p>
+    </article>
+	<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Exploits</h2>
+        <p>Vulnerabilidades en software que los hackers usan para entrar.</p>
+    </article>
+		<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Sql-injection</h2>
+        <p>SQL Injection (inyección SQL) es una vulnerabilidad de seguridad en aplicaciones que usan bases de datos que ocurre cuando un atacante logra introducir 
+		o manipular consultas SQL mediante entradas no validadas,
+		permitiéndole leer, modificar o borrar datos, o ejecutar comandos no autorizados en la base de datos.</p>
+    </article>
+	<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>TLS/SSL</h2>
+        <p>TLS (Transport Layer Security) y SSL (Secure Sockets Layer) son protocolos criptográficos que proporcionan comunicación segura sobre redes inseguras (por ejemplo,
+		Internet).
+		SSL es la versión antigua y obsoleta; TLS lo reemplazó y es el estándar actual..</p>
+    </article>
+		<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>APT</h2>
+        <p>APT (Advanced Persistent Threat) es un actor o campaña de ciberataques altamente dirigida, sofisticada y sostenida, cuyo objetivo es obtener y mantener acceso no 
+		autorizado a una red o sistema durante largos periodos para espionaje, robo de datos o sabotaje.</p>
+    </article>
+			<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Cracking</h2>
+        <p>Cracking es el acto de romper, eludir o vulnerar medidas de protección de software, sistemas o datos para obtener acceso o uso no autorizado. </p>
+    </article>
+		<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Lamer</h2>
+        <p>"Lamer" es un término despectivo de la jerga informática que describe a una persona que pretende ser hábil en hacking o seguridad pero carece de conocimientos reales;
+		actúa de forma torpe, usa herramientas automatizadas sin entenderlas y busca notoriedad más que aprendizaje.</p>
+    </article>
+			<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Scriptkidie</h2>
+        <p>persona (generalmente inexperta) que realiza ataques informáticos usando herramientas, scripts o exploits creados por otros, sin comprender cómo funcionan ni desarrollar 
+		sus propias técnicas.</p>
+    </article>
+			<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Atasque de diccionario</h2>
+        <p>Un ataque de diccionario es un método para adivinar contraseñas o claves probando sistemáticamente una lista predefinida de palabras (el "diccionario") en lugar de
+		probar todas las combinaciones posibles.</p>
+    </article>
+				<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Fuerza bruta</h2>
+        <p>Fuerza bruta en ciberseguridad es una técnica de ataque que prueba de forma exhaustiva combinaciones posibles (por ejemplo, contraseñas, 
+		claves criptográficas o tokens) hasta encontrar la correcta.</p>
+    </article>
+	<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>0-day</h2>
+        <p>Un 0-day es una vulnerabilidad de software desconocida por el fabricante o sin parche disponible públicamente al momento en que es descubierta o explotada.
+		El término proviene de que el desarrollador tiene "cero días" para corregirla antes de que pueda ser aprovechada.</p>
+    </article>
+	<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Botnet</h2>
+        <p>Botnet (red de bots) es una colección de dispositivos comprometidos (bots/zombis) controlados de forma remota por un actor 
+		(botmaster) para realizar acciones coordinadas.</p>
+    </article>
+	<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Heurística </h2>
+        <p>En ciberseguridad, una heurística es una regla o método aproximado usado para identificar comportamientos, archivos o actividades
+		sospechosas cuando no hay una firma exacta o una prueba determinista.</p>
+    </article>
+		<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Minero</h2>
+        <p>Un minero (cryptominer) es un malware que usa recursos de dispositivos comprometidos para minar criptomonedas sin el consentimiento del propietario.</p>
+    </article>
+		<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Certificado</h2>
+        <p>Un certificado (digital) es un documento electrónico que vincula una clave pública con la identidad de una entidad (persona, servidor, servicio u organización),
+		emitido y firmado por una autoridad de certificación (CA). Se usan para garantizar autenticidad, integridad y soporte para cifrado en comunicaciones y servicios.</p>
+    </article>
+			<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>SCAM</h2>
+        <p>Fraude diseñado para engañar a personas y obtener dinero, datos sensibles u otros beneficios mediante engaños (promesas falsas, suplantación, ofertas irresistibles).</p>
+    </article>
+		<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Bypass</h2>
+        <p>Técnica para evadir, eludir o sortear un control de seguridad, filtro o restricción sin corregir la vulnerabilidad subyacente.</p>
+    </article>
+		<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Análisis de malware</h2>
+        <p>proceso técnico para identificar, entender y documentar el comportamiento, impacto y origen de un software malicioso (malware), con el fin de mitigar,
+		remover la amenaza y generar indicadores accionables.</p>
+    </article>
+	<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Filtración</h2>
+        <p>Divulgación no autorizada de información sensible o confidencial hacia personas, sistemas o el público, ya sea por error, ataque o negligencia.</p>
+    </article>
+		<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Doxxing</h2>
+        <p>Búsqueda y publicación de datos personales (direcciones, teléfonos, fotos).</p>
+    </article>
+		<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Stalker </h2>
+        <p>persona que acosa, vigila o persigue a otra usando medios digitales para recopilar información, invadir su privacidad o causarle daño.</p>
+    </article>
+		<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Llave pública</h2>
+        <p>Una llave pública (clave pública) es la mitad pública de un par de claves criptográficas asimétricas (clave pública + clave privada).
+		Se usa para cifrar datos que solo la clave privada correspondiente puede descifrar, o para verificar firmas digitales creadas con la clave privada.</p>
+    </article>
+		<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Llave privada</h2>
+        <p>Una llave privada (clave privada) es la parte secreta de un par de claves en criptografía asimétrica; debe mantenerse confidencial
+		porque permite descifrar datos cifrados con la correspondiente clave pública y/o generar firmas digitales verificables con esa clave pública.</p>
+    </article>
+			<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Simétrico</h2>
+        <p>Esquema criptográfico donde la misma clave secreta se usa tanto para cifrar como para descifrar datos.</p>
+    </article>
+			<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Asimétrico</h2>
+        <p>esquema criptográfico donde cada entidad tiene un par de claves relacionadas; una clave pública (se comparte)
+		y una clave privada (se mantiene secreta). Se usan para cifrado, autenticación y firma digital sin necesidad de compartir una misma clave secreta.</p>
+    </article>
+				<article data-category="Seguridad">
+        <span class="category">Ciberseguridad</span>
+        <h2>Frase semilla</h2>
+        <p>La frase semilla es una secuencia de palabras (normalmente 12–24) que codifica la clave privada principal de una billetera virtual.</p>
+    </article>
+		<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>Bot</h2>
+        <p>Un bot (robot de software) es un programa que automatiza tareas repetitivas o responde a eventos sin intervención humana constante.</p>
+    </article>
+		<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>Chatbot</h2>
+        <p>Programa que simula una conversación humana para responder preguntas, ejecutar tareas o asistir usuarios mediante texto o voz.</p>
+    </article>
+		<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>Diagrama de flujo</h2>
+        <p>Un diagrama de flujo es una representación gráfica de un proceso o algoritmo usando símbolos conectados por flechas para mostrar la secuencia de pasos y decisiones.</p>
+    </article>
+		<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>UML</h2>
+        <p>UML (Unified Modeling Language) es un lenguaje estándar de modelado visual para especificar, diseñar, construir y documentar sistemas software (y a veces procesos).</p>
+    </article>
+		<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>Clase</h2>
+        <p>Una clase (en programación orientada a objetos) es una plantilla o molde que define la estructura y comportamiento de 
+		un tipo de objeto: especifica atributos (datos) y métodos (funciones) que sus instancias (objetos) tendrán.</p>
+    </article>
+		<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>Herencia</h2>
+        <p>Una clase puede derivar de otra, reutilizando y extendiendo comportamiento.</p>
+    </article>
+		<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>Objecto</h2>
+        <p>Instancia concreta de una clase que combina estado (atributos/propiedades) y comportamiento (métodos/funciones).</p>
+    </article>
+		<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>Programación orientada a objectos</h2>
+        <p>Programación orientada a objetos (POO) es un paradigma de programación que modela software como un conjunto de
+		objetos que interactúan, cada uno con estado (atributos) y comportamiento (métodos). </p>
+    </article>
+			<article data-category="Desarrollo">
+        <span class="category">Desarrollo</span>
+        <h2>Atributo</h2>
+        <p>Variables que describen propiedades.</p>
+    </article>
+				<article data-category="Base de datos">
+        <span class="category">Bases de datos</span>
+        <h2>Llave primaria</h2>
+        <p>Es un atributo o conjunto de atributos que identifica de forma única cada fila (registro) de una tabla.</p>
+    </article>
+					<article data-category="Base de datos">
+        <span class="category">Bases de datos</span>
+        <h2>Llave foránea</h2>
+        <p>Restricción en una tabla relacional que referencia la llave primaria (o una clave candidata) de otra tabla para mantener la integridad referencial entre ambas.</p>
+    </article>
+					<article data-category="Base de datos">
+        <span class="category">Bases de datos</span>
+        <h2>Relaciones</h2>
+        <p>Las relaciones en bases de datos son asociaciones lógicas entre tablas que se establecen mediante claves primarias y claves foráneas 
+		para vincular datos y garantizar la integridad referencial. </p>
+    </article>
+		<article data-category="Hardware">
+        <span class="category">Hardware</span>
+        <h2>TPM</h2>
+        <p>Las siglas TPM vienen del nombre Trusted Plataform Module, que en español significa Módulo de Plataforma de Confianza.
+		Se trata de un pequeño chip que debe venir instalado en la placa base de tu ordenador. 
+		Este chip es un criptoprocesador seguro, que sirve para almacenar las claves de cifrado de Windows y proteger así la privacidad de tus archivos más sensibles.</p>
+    </article>
+    <!-- Puedes añadir más artículos copiando la etiqueta <article> -->
+
+</main>
+
+<script>
+    // Lógica simple para filtrar la enciclopedia
+    const searchInput = document.getElementById('searchInput');
+    const articles = document.querySelectorAll('article');
+
+    searchInput.addEventListener('keyup', function(e) {
+        const term = e.target.value.toLowerCase();
+
+        articles.forEach(article => {
+            const title = article.querySelector('h2').textContent.toLowerCase();
+            const desc = article.querySelector('p').textContent.toLowerCase();
+            const category = article.querySelector('.category').textContent.toLowerCase();
+
+            // Si el término coincide con título, descripción o categoría
+            if (title.includes(term) || desc.includes(term) || category.includes(term)) {
+                article.style.display = 'block';
+            } else {
+                article.style.display = 'none';
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
